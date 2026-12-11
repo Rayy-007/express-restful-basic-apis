@@ -77,6 +77,7 @@ router.put("/:id", findExpense, (req, res) => {
 router.patch("/:id", findExpense, (req, res) => {
   const expense = req.expense;
   const error = validatePartialExpense(req.body);
+  const { title, category, amount } = req.body;
 
   if (error) {
     return res.status(400).json({
